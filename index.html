@@ -1,73 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Profile Card</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Studio - QR Code Generator</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #e8eaf6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        .card {
-            background: white;
-            width: 300px;
-            padding: 25px;
-            text-align: center;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px #aaa;
-        }
-
-        .card img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        h2 {
-            color: #3949ab;
-        }
-
-        p {
-            color: #555;
-        }
-
-        button {
-            background: #3949ab;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
 <body>
 
-    <div class="card">
+    <div class="container">
 
-        <img src="https://via.placeholder.com/100"
-        alt="Student Photo">
+        <div class="card">
 
-        <h2>Khushboo Upadhyay</h2>
+            <div class="logo">✦ QR STUDIO</div>
 
-        <p><b>Course:</b> BCA</p>
+            <h1>QR Code <span>Generator</span></h1>
 
-        <p><b>Year:</b> Second Year</p>
+            <p class="subtitle">
+                Create your own QR code in seconds.
+            </p>
 
-        <p><b>College:</b> Lachoo Memorial College Of Science And Tech</p>
+            <label for="qrText">Enter Text or Website URL</label>
 
-        <p><b>Email:</b> upadhyaykhushboo571@gmail.com</p>
+            <textarea id="qrText" placeholder="https://example.com"></textarea>
 
-        <button>foodie</button>
+            <button onclick="generateQR()">
+                Generate QR Code →
+            </button>
+
+            <p id="errorMessage"></p>
+
+            <div id="qrSection">
+
+                <h2>Your QR Code</h2>
+
+                <div class="qr-box">
+                    <div id="qrcode"></div>
+                </div>
+
+                <p>Scan this QR code using your phone.</p>
+
+                <button onclick="downloadQR()">
+                    Download QR Code ↓
+                </button>
+
+            </div>
+
+            <footer>Made with ♥ by QR Studio</footer>
+
+        </div>
 
     </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
