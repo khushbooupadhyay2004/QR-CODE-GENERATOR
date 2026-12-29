@@ -1,30 +1,24 @@
-const qrText = document.getElementById("qrText");
-const qrSection = document.getElementById("qrSection");
-const errorMessage = document.getElementById("errorMessage");
-
 function generateQR() {
+    const text = document.getElementById("qrText").value.trim();
+    const qrSection = document.getElementById("qrSection");
+    const qrCode = document.getElementById("qrcode");
+    const errorMessage = document.getElementById("errorMessage");
 
-    const text = qrText.value.trim();
+    errorMessage.textContent = "";
 
     if (text === "") {
-        errorMessage.textContent =
-            "Please enter some text or URL!";
-
+        errorMessage.textContent = "Please enter some text or a website URL!";
         qrSection.style.display = "none";
         return;
     }
 
-    errorMessage.textContent = "";
+    qrCode.innerHTML = "";
 
-    const qrContainer = document.getElementById("qrcode");
-
-    qrContainer.innerHTML = "";
-
-    new QRCode(qrContainer, {
+    new QRCode(qrCode, {
         text: text,
         width: 200,
         height: 200,
-        colorDark: "#111827",
+        colorDark: "#24264b",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
     });
@@ -33,22 +27,23 @@ function generateQR() {
 }
 
 function downloadQR() {
+    const qrCode = document.getElementById("qrcode");
+    const canvas = qrCode.querySelector("canvas");
+    const image = qrCode.querySelector("img");
 
-    const qrContainer = document.getElementById("qrcode");
+    let downloadURL;
 
-    const canvas = qrContainer.querySelector("canvas");
-
-    if (!canvas) {
-        errorMessage.textContent =
-            "Please generate QR code first!";
+    if (canvas) {
+        downloadURL = canvas.toDataURL("image/png");
+    } else if (image) {
+        downloadURL = image.src;
+    } else {
+        alert("Please generate a QR code first!");
         return;
     }
 
     const link = document.createElement("a");
-
-    link.download = "my-qr-code.png";
-
-    link.href = canvas.toDataURL("image/png");
-
+    link.href = downloadURL;
+    link.download = "QR-Studio.png";
     link.click();
 }
